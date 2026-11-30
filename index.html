@@ -1158,6 +1158,75 @@
       border-radius: 12px;
       overflow: hidden
     }
+    /* ===== Carrusel de tarjetas (de dos en dos) ===== */
+    .car {
+      min-width: 0;
+      align-self: center
+    }
+    .car-t {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: auto auto;
+      grid-auto-columns: 100%;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 8px 2px 12px
+    }
+    .car-t::-webkit-scrollbar {
+      display: none
+    }
+    .car-t:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px
+    }
+    .car-t>.card {
+      scroll-snap-align: start
+    }
+    .car-n {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px
+    }
+    .car-b {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--g);
+      color: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer
+    }
+    .car-b:disabled {
+      opacity: .35;
+      cursor: default
+    }
+    .car-b:focus-visible, .car-dots button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px
+    }
+    .car-dots {
+      display: flex;
+      gap: 8px
+    }
+    .car-dots button {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 50%;
+      border: 0;
+      background: #cfe5d6;
+      cursor: pointer
+    }
+    .car-dots button[aria-current=true] {
+      background: var(--g)
+    }
     .img-cred {
       position: absolute;
       left: 0;
@@ -1330,11 +1399,18 @@
         <p> Más allá de la teoría, mira los resultados de la prueba piloto en buses escolares eléctricos en Bogotá.</p>
         <iframe title="vimeo-player" src="https://player.vimeo.com/video/1196134886?h=ba1765bb89" style="width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; display: block;" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe>
         <p class="vsrc">Fuente: <a href="https://epigrama.co/tere-estrategia-de-comunicacion-para-la-electrificacion-del-transporte-escolar/" target="_blank" rel="noopener">Relatos lúdicos y pedagógicos sobre movilidad limpia, Epigrama estudios</a></p>
-        <h2 id="porque-salud" style="margin-top:48px">Las niñas y los niños, los más vulnerables ante los entornos contaminados</h2>
+        <h2 id="porque-salud" style="margin-top:48px">La niñez, la más vulnerable ante los entornos contaminados</h2>
 
         <div class="two">
           <figure id="img-salud" style="position:relative;margin:0;align-self:start"></figure>
-          <div class="grid" style="grid-template-columns:1fr" data-s="salud"></div>
+          <div class="car" role="region" aria-roledescription="carrusel" aria-label="Por qué la niñez es más vulnerable">
+            <div class="car-t" data-s="salud" tabindex="0"></div>
+            <div class="car-n">
+              <button class="car-b" type="button" data-d="-1" aria-label="Anteriores">‹</button>
+              <span class="car-dots"></span>
+              <button class="car-b" type="button" data-d="1" aria-label="Siguientes">›</button>
+            </div>
+          </div>
         </div>
         <div data-q></div>
         <!-- <p><small>Evidencia asociativa, no causal. Fuentes:</small> <span data-s="evidencia" data-inline></span></p> -->
@@ -1345,7 +1421,8 @@
         <h2> Una transición que beneficia a todas las personas</h2>
         <p class="lead">La electrificación del transporte escolar beneficia a todas las personas que participan de la cadena productiva, conoce cómo beneficia al empleo y formación de las personas.</p>
         <div class="grid" data-s="TJusta"></div>
-        <h3 style="margin-top:48px">¿Cómo va la electrificación del segmento del transporte especial?</h3>
+        <p></p>
+        <h2> ¿Cómo va la electrificación del segmento del transporte especial?</h2>
         <style>
 .mtc{--mtc-ink:#10303A;--mtc-mut:#4A6670;--mtc-line:#cfe5d6;--mtc-acc:#0B7A38;font-family:"Segoe UI",system-ui,sans-serif;color:var(--mtc-ink);background:#fff;border:1px solid var(--mtc-line);border-radius:12px;padding:22px 22px 16px;max-width:1080px;margin:0 auto;box-sizing:border-box}
 .mtc *{box-sizing:border-box}
@@ -1399,25 +1476,25 @@
 <figure class="mtc" id="mtc" aria-labelledby="mtc-t">
   <div class="mtc-h">
     <div>
-      <h3 id="mtc-t">Matrículas de vehículos eléctricos por tipo y año</h3>
+      <h3 id="mtc-t">Total de matrículas de vehículos eléctricos por tipo</h3>
       <p class="mtc-sub" id="mtc-sub">Número de vehículos matriculados</p>
     </div>
     <div class="mtc-seg" role="group" aria-label="Vista">
-      <button type="button" data-v="g" aria-pressed="true">Por año</button>
-      <button type="button" data-v="p" aria-pressed="false">Total</button>
+      <button type="button" data-v="g" aria-pressed="false">Por año</button>
+      <button type="button" data-v="p" aria-pressed="true">Total</button>
     </div>
   </div>
-  <ul class="mtc-leg" id="mtc-leg"></ul>
-  <div class="mtc-cw" id="mtc-cw">
+  <ul class="mtc-leg" id="mtc-leg" hidden></ul>
+  <div class="mtc-cw" id="mtc-cw" hidden>
     <div id="mtc-chart" role="img"></div>
     <div class="mtc-tip" id="mtc-tip" hidden></div>
   </div>
-  <div class="mtc-pw" id="mtc-pw" hidden>
+  <div class="mtc-pw" id="mtc-pw">
     <div class="mtc-pc" id="mtc-pc"><div id="mtc-pie" role="img"></div><div class="mtc-tip" id="mtc-ptip" hidden></div></div>
     <ul class="mtc-pl" id="mtc-pl"></ul>
   </div>
   <div class="mtc-tw" id="mtc-tw" hidden><table id="mtc-tbl"></table></div>
-  <figcaption class="mtc-src">Fuente: datos RUNT<span id="mtc-note"> · Pasa el cursor sobre cada año para ver el detalle.</span></figcaption>
+  <figcaption class="mtc-src">Fuente: datos RUNT<span id="mtc-note"> · Pasa el cursor sobre cada porción para ver el detalle.</span></figcaption>
 </figure>
 
 <script>
@@ -1550,6 +1627,8 @@
     root.querySelectorAll('[data-v]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
     q('#mtc-cw').hidden=v!=='g';q('#mtc-leg').hidden=v!=='g';q('#mtc-pw').hidden=v!=='p';q('#mtc-tw').hidden=v!=='t';
     q('#mtc-t').textContent=TIT[v];q('#mtc-note').textContent=NOTE[v];}});
+  /* Vista inicial: la del botón marcado con aria-pressed="true" en el HTML (ahora "Total") */
+  var ini=root.querySelector('[data-v][aria-pressed="true"]');if(ini)ini.click();
 
   var go=function(t){try{draw(parse(t))}catch(e){draw(parse(FALLBACK))}};
   if(typeof fetch==='function')fetch(CSV_URL).then(function(r){return r.ok?r.text():Promise.reject()}).then(go,function(){go(FALLBACK)});
@@ -1576,7 +1655,7 @@
 
     <section id="ruta">
       <div class="w">
-        <h2>Tu ruta de 5 pasos</h2>
+        <h2>Tu ruta de 5 pasos para tener buses escolares eléctricos</h2>
         <p class="lead">¿Cómo inicio la planeación de mi sistema? Elige tu perfil.</p>
         <div class="tabs" id="perfil"></div>
         <div class="vs">
@@ -1747,7 +1826,8 @@
 
         <div class="bce-tco" id="calculadora-tco" role="region" aria-labelledby="bce-tco-t">
           <div class="bce-wrap">
-            <h3 id="bce-tco-t">Evalúa tu proyecto calculando su Costo Total de Propiedad (TCO)</h3>
+            <p></p>
+            <h2 id="bce-tco-t">Evalúa tu proyecto calculando su Costo Total de Propiedad (TCO)</h2>
             <p class="bce-mut">Compara los costos de un bus escolar diésel y un bus eléctrico para tu operación. </p>
             <p class="bce-mut">La herramienta brindará el flujo de caja del proyecto y el análisis de costos totales</p>
             <p class="bce-warn">Diligencia cada campo con la información de su cotización, operación y tasas. Si no lo tiene, la herramienta brinda valores ilustrativos. Todos los campos son obligatorios. </p>
@@ -1937,7 +2017,7 @@
       <div class="w">
         <h2>Colombia ya se está electrificando</h2>
         <div class="grid" data-s="colombia"></div>
-        <h3 style="margin-top:48px">El transporte escolar aún va despacio</h3>
+        <h2 style="margin-top:48px">El transporte escolar aún va despacio</h2>
         <div id="brecha" role="img" aria-label="Comparación de buses eléctricos entre transporte público y especial"></div>
         <p class="lead">La brecha es una oportunidad para que colegios y operadores marquen el paso.</p>
       </div>
@@ -2021,6 +2101,45 @@
         return u
       }
     };
+    /* Carrusel: 2 tarjetas por vista, apiladas una debajo de otra; flechas y puntos avanzan de vista en vista */
+    function initCar(root) {
+      const t = root.querySelector(".car-t"),
+        [pv, nx] = root.querySelectorAll(".car-b"),
+        dots = root.querySelector(".car-dots");
+      const per = () => {
+        const c = t.firstElementChild;
+        if (!c) return 1;
+        const rows = [...t.children].filter(x => x.offsetLeft == c.offsetLeft).length;
+        return Math.max(1, Math.round((t.clientWidth + 20) / (c.offsetWidth + 20))) * rows
+      };
+      const pages = () => Math.max(1, Math.ceil(t.children.length / per()));
+      const cur = () => t.scrollLeft >= t.scrollWidth - t.clientWidth - 2 ? pages() - 1 : Math.round(t.scrollLeft / (t.clientWidth + 20));
+      const go = p => {
+        const c = t.children[Math.min(p, pages() - 1) * per()];
+        if (c) t.scrollTo({ left: c.offsetLeft - t.firstElementChild.offsetLeft })
+      };
+      const paint = () => {
+        const n = pages(), k = Math.min(cur(), n - 1);
+        if (dots.children.length != n) {
+          dots.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" aria-label="Ver grupo ${i + 1} de ${n}"></button>`).join("");
+          [...dots.children].forEach((b, i) => b.onclick = () => go(i))
+        }
+        [...dots.children].forEach((b, i) => b.setAttribute("aria-current", i == k));
+        pv.disabled = k <= 0;
+        nx.disabled = k >= n - 1;
+        root.querySelector(".car-n").style.display = n < 2 ? "none" : ""
+      };
+      pv.onclick = () => go(cur() - 1);
+      nx.onclick = () => go(cur() + 1);
+      t.onkeydown = e => {
+        if (e.key == "ArrowRight") { e.preventDefault(); go(cur() + 1) }
+        if (e.key == "ArrowLeft") { e.preventDefault(); go(cur() - 1) }
+      };
+      let tm;
+      t.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(paint, 80) });
+      addEventListener("resize", paint);
+      paint()
+    }
     /* Crédito de imagen sobre la foto: columnas referencia_img (autor) y referencia_img_link (url de la foto) */
     const imgCred = r => {
       const a = (r.referencia_img || "").trim(),
@@ -2090,6 +2209,7 @@
           return `<div class="card">${big?`<div class="big">${P(r.titulo)}</div>`:`<h3>${s=="recurso"?link(r):P(r.titulo)}</h3>`}<p>${P(r.texto)}</p>${src(r,s!="recurso")}</div>`
         }).join("")
       });
+      document.querySelectorAll(".car").forEach(initCar);
       /* Imagen de la sección salud: fila "imagen_salud" de contenido.csv (imagen, alt, referencia_img, referencia_img_link) */
       const hs = S("imagen_salud")[0];
       if (hs && hs.imagen) $("#img-salud").innerHTML = `<img src="${E(hs.imagen)}" alt="${E(hs.alt||"")}" width="600" height="600">${imgCred(hs)}`;
